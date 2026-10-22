@@ -2,7 +2,7 @@
 
 ## About
 
-This repository contains documentation of my level by level steps and things I learnt while undertaking Circadence's Network Analyst Battleroom, covering Network Security basics including tools such as Tcpdump, Nmap, Snort & Wireshark. 
+This repository contains documentation of my level by level steps and things I learnt while undertaking Circadence's Network Analyst Battleroom, covering Network Security fundamentals including tools such as Tcpdump, Nmap, Snort & Wireshark. 
 
 ## Skills
 
