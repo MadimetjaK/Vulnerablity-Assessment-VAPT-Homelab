@@ -29,7 +29,7 @@ The objective of this lab is to demonstrate & learn how attackers leverage misco
 | Skill                                         |
 |-----------------------------------------------|
 | Linux & Network Fundamentals        |
-| Network Reconnaissance & Enumeration |
+| Reconnaissance & Enumeration |
 | Exploitation & Validation |
 | Virtualization & Lab Architecture |
 
