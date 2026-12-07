@@ -26,5 +26,6 @@ This repository documents a Vulnerability Assessment and Penetration Testing (VA
 <div>
     <a href="https://docs.tenable.com/nessus/"><img src="https://img.shields.io/badge/-Nessus-00C1DE?style=for-the-badge&logoColor=white" /></a>
     <a href="https://docs.metasploit.com/"><img src="https://img.shields.io/badge/-Metasploit-2596CD?style=for-the-badge&logoColor=white" /></a>
+  <a href="https://nmap.org/docs.html"><img src="https://img.shields.io/badge/-Nmap-4682B4?style=for-the-badge&logoColor=white" /></a>
 </div>
 
