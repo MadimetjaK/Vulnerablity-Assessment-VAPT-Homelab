@@ -16,17 +16,17 @@ This repository documents a Vulnerability Assessment and Penetration Testing (VA
 
 | Skill                                         |
 |-----------------------------------------------|
-| Linux Fundamentals         |
-| Networking Basics |
-| Command Line |
+| Linux & Network Fundamentals        |
+| Network Reconnaissance & Enumeration |
+| Exploitation & Validation |
+| Virtualization & Lab Architecture |
 
 ## `> Tools`
 
 <div>
     <img src="https://img.shields.io/badge/-Kali_Linux-557C94?&style=for-the-badge&logo=kalilinux&logoColor=white" />
-    <img src="https://img.shields.io/badge/-Bash-4EAA25?&style=for-the-badge&logo=gnubash&logoColor=white" />
-    <img src="https://img.shields.io/badge/-SSH-231F20?&style=for-the-badge&logo=openssh&logoColor=white" />
-    <img src="https://img.shields.io/badge/-Netcat-000000?&style=for-the-badge&logoColor=white" />
-    <img src="https://img.shields.io/badge/-OpenSSL-721412?&style=for-the-badge&logo=openssl&logoColor=white" />
+    <img src="https://img.shields.io/badge/-Nessus-00C1DE?style=for-the-badge&logo=tenable&logoColor=white" />
+    <img src="https://img.shields.io/badge/-Nmap-4682B4?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/-Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white" />
 </div>
 
