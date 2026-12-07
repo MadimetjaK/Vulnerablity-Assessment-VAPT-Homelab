@@ -10,7 +10,7 @@
 
 ## `> About`
 
-This repository documents a penetration testing lab focused on identifying and exploiting a known vulnerabilities running on a deliberately vulnerable machine (Metasploitable 2). Tools used include Nmap for scanning and Metasploit for exploitation. This exercise demonstrates how attackers can exploit insecure services and emphasizes the importance of proper system hardening.
+This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and red teaming. Using a deliberately vulnerable Metasploitable 2 virtual machine, this project walks through the end-to-end assessment lifecycle, from initial reconnaissance to exploitation and remediation.
 
 ## `> Skills`
 
