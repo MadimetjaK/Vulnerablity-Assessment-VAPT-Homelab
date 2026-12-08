@@ -1,18 +1,19 @@
 ## `> Security Assessment Report`
 
-`
 **Disclaimer:** 
 
 This assessment was performed against an intentionally vulnerable virtual machine (Metasploitable) in an isolated, self-owned lab network. No production systems or third-party assets were tested. Nothing in this repository should be used against systems you do not own or have explicit written permission to test. 
-`
+
 ---
 
 ## `> Executive Summary`
 
-| **Engagement:** | Internal Penetration Test, Metasploitable Homelab |
-| **Assesor** | Madimetja Komape |
-| **Scope:** | Network and service assessment of a single intentionally vulnerable machine in an isolated lab environment |
-| **Methadology:** | PTES (Penetration Testing Execution Standard)
+```bash
+Assesor:         Madimetja Komape 
+Engagement:      Internal Penetration Test, Metasploitable Homelab 
+Scope:           Network and service assessment of a single intentionally vulnerable machine on an isolated lab environment 
+Methadology:     PTES (Penetration Testing Execution Standard) 
+```
 
 For this project, I assessed the security posture of a Metasploitable virtual machine using a hybrid approach of **manual testing** (enumeration, exploitation, and validation) and **automated scanning with Tenable Nessus**. All testing was done in an isolated network with no connection to production systems.
 
@@ -20,7 +21,7 @@ I chose four vulnerabilities to report in detail: two I discovered through manua
 
 ---
 
-## Risk Rating Definitions
+## `> Risk Rating Definitions`
 
 | Rating | Definition |
 |--------|------------|
@@ -32,7 +33,7 @@ I chose four vulnerabilities to report in detail: two I discovered through manua
 
 ---
 
-## Findings
+## `> Findings`
 
 ### Finding 1: Insecure Transfer Protocol
 
