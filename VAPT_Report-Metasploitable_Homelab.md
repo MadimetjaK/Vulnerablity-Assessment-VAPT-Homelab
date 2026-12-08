@@ -1,4 +1,12 @@
-## `> Security Assessment Report`
+<!-- ============ BANNER ============ -->
+<div align="center">
+
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=200&size=55&pause=2000&color=007BFF&center=true&vCenter=true&&height=300&width=1500&lines=%24+Vulnerability+Assessment+Report;" 
+    alt="Typing SVG" />
+</a>
+
+</div>
 
 **Disclaimer:** 
 
