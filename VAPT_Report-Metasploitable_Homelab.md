@@ -23,7 +23,7 @@ Scope:           Network and service assessment of a single intentionally vulner
 Methadology:     PTES (Penetration Testing Execution Standard) 
 ```
 
-For this project, I assessed the security posture of a Metasploitable virtual machine using a hybrid approach of **manual testing** (enumeration, exploitation, and validation) and **automated scanning with Tenable Nessus**. All testing was done in an isolated network with no connection to production systems.
+For this project, I assessed the security of a Metasploitable virtual machine using a hybrid approach of **manual testing** (enumeration, exploitation, and validation) and **automated scanning with Tenable Nessus**. All testing was done in an isolated network with no connection to production systems.
 
 I chose four vulnerabilities to report in detail: two I discovered through manual testing and two that Nessus identified. I then **manually exploited all four** to confirm they were real and to understand their impact.
 
@@ -43,18 +43,24 @@ I chose four vulnerabilities to report in detail: two I discovered through manua
 
 ## `> Findings`
 
-### Finding 1: Insecure Transfer Protocol
+### Finding 1: `vsftpd 2.3.4 Backdoor`
 
-**Risk Rating:** High
+**Risk Rating:** ` Critical `
 
-**Description:**
-The application does not implement HTTPS/TLS anywhere. All application traffic, including the authentication request, is transmitted over unencrypted HTTP. This allows sensitive information to be captured without needing to break any encryption at all.
+**Description:** 
 
-**Reproduction Steps:**
-1. Send a GET request to the login page endpoint at http://<target-host>/login and observe the URL scheme is "http://", not "https://".
-2. Configure Burp Suite as an intercepting proxy and set the browser to route traffic through it (127.0.0.1:8080, or your configured listener port).
-3. On the login form, submit a request with test credentials and capture the resulting HTTP POST request in Burp's Proxy/HTTP history tab at the endpoint: '/api/auth/login'.
-4. In the captured request, inspect the request body and confirm the email and password parameters are present in plaintext, with no TLS encryption applied to the request or response.
+The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) service that has an intentionally injected a backdoor vulnerability in the source code packages. 
+
+
+### `$ Reproduction Steps:`
+
+1. Perform a **Port, Service & Version** scan using Nmap to identify open ports and services on the target machine.
+   ```bash
+   nmap -sV <Target Machine IP> -T4
+   ```
+3. Configure Burp Suite as an intercepting proxy and set the browser to route traffic through it (127.0.0.1:8080, or your configured listener port).
+4. On the login form, submit a request with test credentials and capture the resulting HTTP POST request in Burp's Proxy/HTTP history tab at the endpoint: '/api/auth/login'.
+5. In the captured request, inspect the request body and confirm the email and password parameters are present in plaintext, with no TLS encryption applied to the request or response.
 
 **Business Impact:**
 An attacker could passively intercept and capture any sensitive data, including user credentials, payment card data (PAN, CVV), session tokens, and personal information transmitted between users and the application. In a real-world scenario, this exposes the organization to account takeover, data breaches, and regulatory non-compliance.
