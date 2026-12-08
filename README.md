@@ -10,7 +10,7 @@
 
 ## `> About`
 
-This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and red teaming. Using a deliberately vulnerable Metasploitable 2 virtual machine, this project walks through the end-to-end assessment lifecycle, from initial reconnaissance to exploitation and remediation of system level vulnerabilities.
+This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and red teaming as part of my hands-on learning in cybersecurity. The goal was to plan and carry out a penetration test against an intentionally vulnerable target (Metasploitable) in an isolated homelab, and to document the results the way a professional assessment would be reported.
 
 ## `> Lab Setup`
 
@@ -21,16 +21,23 @@ This repository documents a Vulnerability Assessment and Penetration Testing (VA
 | Vulnerability Scanner | Tenable Nessus (Deployed on Ubuntu Server) |
 | Network | NAT Network |
 
-## `> Objective`
-The objective of this lab is to demonstrate & learn how attackers leverage misconfigurations and unpatched software to compromise a system, emphasizing the critical role of proactive vulnerability scanning and proper system hardening. 
+## `> Objective` 
+
+Through this project I aimed to:
+
+- **Build a safe, isolated lab** where I could practice offensive techniques without touching production or third-party systems.
+- **Learn and apply a structured peneteration testing methodology** across reconnaissance, enumeration, vulnerability analysis, exploitation, and reporting.
+- **Compare automated and manual testing**, using Tenable Nessus for vulnerability discovery and manual techniques to find, exploit, and validate weaknesses.
+- **Validate scanner output** by manually exploiting findings to understand how and why they work.
+- **Practice professional reporting**, including risk ratings, business impact, and remediation guidance written for both technical and non-technical readers.
 
 ## `> Skills`
 
 | Skill                                         |
 |-----------------------------------------------|
-| Linux & Network Fundamentals        |
+| Vulnerability Assessment |
 | Reconnaissance & Enumeration |
-| Exploitation & Validation |
+| Exploitation & Post Exploitation |
 | Virtualization & Lab Architecture |
 
 ## `> Tools`
