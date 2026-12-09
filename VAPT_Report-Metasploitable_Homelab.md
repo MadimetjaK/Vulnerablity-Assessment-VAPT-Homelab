@@ -177,6 +177,7 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
    Notes
 
    - Note that the results say "SMB signing is not required", meaning it accepts unsigned SMB connections, leaving it open to SMB relay and man-in-the-middle
+   - Note the version number in the original Tenable Nessus scan is version 1.9
 
    ```
   <p align="center">
