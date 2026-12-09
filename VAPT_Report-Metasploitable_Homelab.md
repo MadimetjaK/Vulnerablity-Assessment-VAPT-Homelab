@@ -158,10 +158,31 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
   <img src="./Samba_Badlock_Screenshots/Nessus_Scan_Results.png" alt="Nessus Scan Results" width="900" />
 </p>
 
-1.2 Select the ` Samba Badlock Vulnerability ` in the scan results and observe all key details including the Description, SMB Version, Risk Information, and Vulnerability Information.
+1.2. Select the ` Samba Badlock Vulnerability ` in the scan results and observe all key details including the Description, SMB Version, Risk Information, and Vulnerability Information.
   
   <p align="center">
   <img src="./Samba_Badlock_Screenshots/Samba_Badlock_Vulnerability_Details.png" alt="Samba Badlock Vulnerability Details" width="900" />
+</p>
+
+1.3. Launch Metasploit Framework and find a Samba version scanner to identify the version number of the Samba service running on the machine.
+   ```bash
+   Terminal Commands:
+   
+   i.     msfconsole
+   ii.    search scanner/smb
+   iii.   use 16
+   iv.    set RHOST <Target Machine IP>
+   v.     exploit
+
+   Notes
+
+   - Knowing the accurate version of the Samba service enables us to determine which exploit is best to use
+
+   ```
+  <p align="center">
+  <img src="./Samba_Badlock_Screenshots/Find_Samba_Version_Scanner.png" alt="Find Samba Version Scanner" width="900" />
+
+  <img src="./Samba_Badlock_Screenshots/SMB_Version_Scan.png" alt="SMB Version Scan" width="900" />
 </p>
 
 2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
