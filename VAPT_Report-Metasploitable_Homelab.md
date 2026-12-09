@@ -177,7 +177,24 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
    Notes
 
    - Note that the results say "SMB signing is not required", meaning it accepts unsigned SMB connections, leaving it open to SMB relay and man-in-the-middle
-   - Note the version number in the original Tenable Nessus scan is version 1.9
+   - Note that the actual version number does not appear.
+
+   ```
+  <p align="center">
+  <img src="./Samba_Badlock_Screenshots/Find_Samba_Version_Scanner.png" alt="Find Samba Version Scanner" width="900" />
+
+  <img src="./Samba_Badlock_Screenshots/SMB_Version_Scan.png" alt="SMB Version Scan" width="900" />
+</p>
+
+1.4. Execute an smbclient command to list the shared folders and services available on the remote SMB server without requiring a password, to identify the Samba version
+   ```bash
+   Terminal Commands:
+   
+   i.  smbclient -L //<Target Machine IP> -N
+
+   Notes
+
+   - Note that the target machine is running Samba version 3.0.20-Debian
 
    ```
   <p align="center">
