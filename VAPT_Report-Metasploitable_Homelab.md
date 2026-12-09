@@ -158,7 +158,8 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
   <img src="./Samba_Badlock_Screenshots/Nessus_Scan_Results.png" alt="Nessus Scan Results" width="900" />
 </p>
 
-1.1 Select the ` Samba Badlock Vulnerability ` in the scan results and observe all key details including the Description, Risk Information, and Vulnerability Information.
+1.2 Select the ` Samba Badlock Vulnerability ` in the scan results and observe all key details including the Description, Risk Information, and Vulnerability Information.
+  
   <p align="center">
   <img src="./Samba_Badlock_Screenshots/Samba_Badlock_Vulnerability_Details.png" alt="Samba Badlock Vulnerability Details" width="900" />
 </p>
