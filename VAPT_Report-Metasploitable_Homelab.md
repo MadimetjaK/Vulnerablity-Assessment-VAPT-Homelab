@@ -152,17 +152,8 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
 
 ### `$ Reproduction Steps:`
 
-1. **Reconnaissance:** Perform a **Service & Version** scan using Nmap to identify open ports and services on the target machine.
-   ```bash
-   Terminal Commands:
-   
-   i. nmap -sV <Target Machine IP> -T4
-
-   Notes:
-   
-   - Observe that the Nmap scan provides an array of open ports and running services, along with the service versions.
-   - Note that FTP (File Transfer Protocol) port 21 is open and running the outdated vsftpd-version 2.3.4
-   ```
+1. **Reconnaissance:** Perform a **Basic Host** scan using Tenable Nessus to identify all available vulnerabilites on the target machine, and observe all the returned vulnerabilities from informational to critical.
+  
   <p align="center">
   <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
 </p>
