@@ -164,7 +164,7 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
   <img src="./Samba_Badlock_Screenshots/Samba_Badlock_Vulnerability_Details.png" alt="Samba Badlock Vulnerability Details" width="900" />
 </p>
 
-1.3. Launch Metasploit Framework and find a Samba version scanner to identify the version number of the Samba service running on the machine.
+1.3. Launch Metasploit Framework and find a Samba version scanner to identify the version information of the Samba service running on the machine.
    ```bash
    Terminal Commands:
    
@@ -176,7 +176,7 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
 
    Notes
 
-   - Knowing the accurate version of the Samba service enables us to determine which exploit is best to use
+   - Note that the results say "SMB signing is not required", meaning it accepts unsigned SMB connections, leaving it open to SMB relay and man-in-the-middle
 
    ```
   <p align="center">
