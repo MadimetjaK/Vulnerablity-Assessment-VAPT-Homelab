@@ -65,6 +65,7 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    - Observe that the Nmap scan provides an array of open ports and running services, along with the service versions.
    - Note that FTP (File Transfer Protocol) port 21 is open and running the outdated vsftpd-version 2.3.4
    ```
+   **Screenshot Reference:** 
 2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
    ```bash
    Terminal Commands:
@@ -89,6 +90,7 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    
    - Observe that the backdoor exploit triggers the vulnerability in vsftpd that creates a session for the attacker and grants shell access, allowing for command execution on the target machine.
    ```
+    
 4. **Post Exploitation:** Use the available reverse shell to navigate the machine file system, find and enumerate sensitive user or system data.
     ```bash
    Terminal Commands:
@@ -99,8 +101,10 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    iv.   ls .ssh
    v.    cat .ssh/id_rsa         (Dump ssh private key)
    ```
+
     
-**Business Impact:**
+### `$ Business Impact:`
+
 An attacker could passively intercept and capture any sensitive data, including user credentials, payment card data (PAN, CVV), session tokens, and personal information transmitted between users and the application. In a real-world scenario, this exposes the organization to account takeover, data breaches, and regulatory non-compliance.
 
 **Screenshot References:**
