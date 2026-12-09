@@ -65,8 +65,11 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    - Observe that the Nmap scan provides an array of open ports and running services, along with the service versions.
    - Note that FTP (File Transfer Protocol) port 21 is open and running the outdated vsftpd-version 2.3.4
    ```
-   **Screenshot Reference:** 
-2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
+  <p align="center">
+  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+</p>
+   
+3. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
    ```bash
    Terminal Commands:
    
@@ -77,7 +80,11 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    
    - Note the publicly available Backdoor Command Execution Exploit for vsftpd 2.3.4
    ```
-3. **Exploitation:** Use the available `vsftpd_234_backdoor` module, and set the necessary parameters for execution, execute the exploit.
+   <p align="center">
+  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+</p>
+
+4. **Exploitation:** Use the available `vsftpd_234_backdoor` module, and set the necessary parameters for execution, execute the exploit.
     ```bash
    Terminal Commands:
    
@@ -90,8 +97,11 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    
    - Observe that the backdoor exploit triggers the vulnerability in vsftpd that creates a session for the attacker and grants shell access, allowing for command execution on the target machine.
    ```
+   <p align="center">
+  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+</p>
     
-4. **Post Exploitation:** Use the available reverse shell to navigate the machine file system, find and enumerate sensitive user or system data.
+5. **Post Exploitation:** Use the available reverse shell to navigate the machine file system, find and enumerate sensitive user or system data.
     ```bash
    Terminal Commands:
    
@@ -101,7 +111,9 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    iv.   ls .ssh
    v.    cat .ssh/id_rsa         (Dump ssh private key)
    ```
-
+   <p align="center">
+  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+</p>
     
 ### `$ Business Impact:`
 
