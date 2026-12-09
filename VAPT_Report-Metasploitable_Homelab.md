@@ -155,7 +155,7 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
 1. **Reconnaissance:** Perform a **Basic Host** scan using Tenable Nessus to identify all available vulnerabilites on the target machine, and observe all the returned vulnerabilities from informational to critical.
   
   <p align="center">
-  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+  <img src="./Samba_Badlock_Screenshots/Nessus_Scan_Results.png" alt="Nessus Scan Results" width="900" />
 </p>
    
 2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
