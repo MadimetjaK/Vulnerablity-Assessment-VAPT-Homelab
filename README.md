@@ -12,6 +12,19 @@
 
 This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and red teaming as part of my hands-on learning in cybersecurity. The goal was to plan and carry out a penetration test against an intentionally vulnerable target (Metasploitable) in an isolated homelab, and to document the results the way a professional assessment would be reported.
 
+<table align="center">
+<tr>
+<td width="100%" align="center">
+
+## Vulnerability Assessment & Penetration Testing Report
+
+[**View VAPT Report**](https://github.com/YOUR-USERNAME/detection-lab)
+##
+
+</td>
+</tr>
+</table>
+
 ## `> Lab Setup`
 
 | Component                             | Details |
@@ -30,18 +43,6 @@ Through this project I aimed to:
 - **Compare automated and manual testing**, using Tenable Nessus for vulnerability discovery and manual techniques to find, exploit, and validate weaknesses.
 - **Validate scanner output** by manually exploiting findings to understand how and why they work.
 - **Practice professional reporting**, including risk ratings, business impact, and remediation guidance written for both technical and non-technical readers.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-## Vulnerability Assessment & Penetrattion Testing Report
-
-[**View VAPT Report**](https://github.com/YOUR-USERNAME/detection-lab)
-
-</td>
-</tr>
-</table>
 
 ## `> Skills`
 
