@@ -157,7 +157,12 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
   <p align="center">
   <img src="./Samba_Badlock_Screenshots/Nessus_Scan_Results.png" alt="Nessus Scan Results" width="900" />
 </p>
-   
+
+1.1 Select the ` Samba Badlock Vulnerability ` in the scan results and observe all key details including the Description, Risk Information, and Vulnerability Information.
+  <p align="center">
+  <img src="./Samba_Badlock_Screenshots/Samba_Badlock_Vulnerability_Details.png" alt="Samba Badlock Vulnerability Details" width="900" />
+</p>
+
 2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
    ```bash
    Terminal Commands:
