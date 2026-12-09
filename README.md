@@ -31,6 +31,18 @@ Through this project I aimed to:
 - **Validate scanner output** by manually exploiting findings to understand how and why they work.
 - **Practice professional reporting**, including risk ratings, business impact, and remediation guidance written for both technical and non-technical readers.
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
+## Vulnerability Assessment & Penetrattion Testing Report
+
+[**View VAPT Report**](https://github.com/YOUR-USERNAME/detection-lab)
+
+</td>
+</tr>
+</table>
+
 ## `> Skills`
 
 | Skill                                         |
