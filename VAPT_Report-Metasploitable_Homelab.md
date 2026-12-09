@@ -121,17 +121,26 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
     
 ### `$ Business Impact:`
 
-An attacker could passively intercept and capture any sensitive data, including user credentials, payment card data (PAN, CVV), session tokens, and personal information transmitted between users and the application. In a real-world scenario, this exposes the organization to account takeover, data breaches, and regulatory non-compliance.
+Since exploitation is trivial, needs no authentication, and results in full root access, the likelihood of compromise is very high and the impact is severe.
 
-**Remediation:**
-- Configure servers to negotiate TLS 1.2 and TLS 1.3 across the entire application. Use TLS 1.1 & 1.0 only where necessary.
-- Obtain a valid X.509v3 TLS certificate from a trusted certificate authority and configure the web server to serve all content exclusively over HTTPS on port 443. Configure the server to redirect all HTTP requests (port 80) to their HTTPS equivalent. 
-- Enable the Strict-Transport-Security (HSTS) header to prevent protocol downgrade and force browsers to only connect via HTTPS on future visits. 
-- Ensure all cookies, particularly session cookies, are set with the Secure and HttpOnly flags so they cannot be transmitted over an unencrypted connection or accessed via client-side scripts.
+An attacker could take complete control of the server, using only a publicly available exploit. Because vsftpd runs with root privileges, the attacker would gain unrestricted access to everything on the system, including customer data, credentials, configuration files, and private keys, and could modify or delete data, install persistent backdoors, or deploy ransomware that disrupts operations. A compromised host would also allow the attacker to establish a trusted foothold to move laterally and attack other systems on the internal network. A breach through this vector could trigger regulatory non-compliance, legal costs, and a loss of customer trust.
 
-**Recommended Frameworks**
-1. NIST SP 800-52 Rev. 2 - Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations: [https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-52r2.pdf] 
-2. OWASP Transport Layer Protection Cheat Sheet: [https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html]
+### `$ Remediation:`
+
+- **Upgrade** to a current, supported vsftpd release from a trusted source.
+- **Verify software integrity** before installing, using vendor-provided checksums or GPG signatures, and avoid downloading binaries or source from unofficial mirrors.
+- **Replace plain FTP** with an encrypted alternative such as SFTP or FTPS, since FTP sends credentials and data in cleartext.
+- **Apply least privilege:** run network services as unprivileged users and enable chroot or sandboxing options so a compromise does not automatically become root access.
+
+### `~ Recommended Frameworks`
+
+**NIST**
+- SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning (https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final)
+- SP 800-53 Rev. 5: Security and Privacy Controls (https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
+
+**OWASP**
+- Top 10 2025, A03: Software Supply Chain Failures (https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/)
+- Top 10 2021, A06: Vulnerable and Outdated Components (https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/)
 
 ---
 
