@@ -121,8 +121,6 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
     
 ### `$ Business Impact:`
 
-Since exploitation is trivial, needs no authentication, and results in full root access, the likelihood of compromise is very high and the impact is severe.
-
 An attacker could take complete control of the server, using only a publicly available exploit. Because vsftpd runs with root privileges, the attacker would gain unrestricted access to everything on the system, including customer data, credentials, configuration files, and private keys, and could modify or delete data, install persistent backdoors, or deploy ransomware that disrupts operations. A compromised host would also allow the attacker to establish a trusted foothold to move laterally and attack other systems on the internal network. A breach through this vector could trigger regulatory non-compliance, legal costs, and a loss of customer trust.
 
 ### `$ Remediation:`
