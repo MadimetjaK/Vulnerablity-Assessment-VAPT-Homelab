@@ -178,7 +178,6 @@ An attacker could take complete control of the server, using only a publicly ava
 
    Notes
 
-   - Note that the results say "SMB signing is not required", meaning it accepts unsigned SMB connections, leaving it open to SMB relay and man-in-the-middle
    - Note that the actual version number does not appear.
 
    ```
