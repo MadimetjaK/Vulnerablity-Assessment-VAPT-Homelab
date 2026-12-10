@@ -43,7 +43,6 @@ Through this project I aimed to:
 - **Build a safe, isolated lab** where I could practice offensive techniques without touching production or third-party systems.
 - **Learn and apply a structured peneteration testing methodology** across reconnaissance, enumeration, vulnerability analysis, exploitation, and reporting.
 - **Compare automated and manual testing**, using Tenable Nessus for vulnerability discovery and manual techniques to find, exploit, and validate weaknesses.
-- **Validate scanner output** by manually exploiting findings to understand how and why they work.
 - **Practice professional reporting**, including risk ratings, business impact, and remediation guidance written for both technical and non-technical readers.
 
 ## `> Skills`
