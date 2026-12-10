@@ -25,7 +25,7 @@ Methadology:     PTES (Penetration Testing Execution Standard)
 
 For this project, I assessed the security of a Metasploitable virtual machine using a hybrid approach of **manual testing** (enumeration, exploitation, and validation) and **automated scanning with Tenable Nessus**. All testing was done in an isolated network with no connection to production systems.
 
-I choose vulnerabilities across all risk definitions to report on: some discovered through manual testing and some through Nessus. I then attempt to **manually exploit all vulnerabilities** to confirm they were real and to understand their impact.
+I choose vulnerabilities across all risk definitions to report on: some discovered through manual testing and some through Nessus. This is followed by **manual exploitation of all vulnerabilities** to confirm they were real and to understand their impact.
 
 ---
 
