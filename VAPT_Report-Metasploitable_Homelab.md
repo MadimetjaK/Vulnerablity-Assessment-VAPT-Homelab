@@ -207,14 +207,17 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
    Terminal Commands:
    
    i.   msfconsole
-   ii.  search vsftpd
+   ii.  search Samba 3.0.20-Debian
 
    Notes:
    
-   - Note the publicly available Backdoor Command Execution Exploit for vsftpd 2.3.4
+   - Note the publicly available Username Map Script Command Execution Exploit for Samba 3.0.20-Debian
    ```
    <p align="center">
-    <img src="./vsftpd_Screenshots/Finding_vsftpd_exploit_on_Metasploit_Framework.png" alt="Metasploit Framework" width="900" />
+    <img src="./Samba_Badlock_Screenshots/Samba_3.0.20_Exploit.png" alt="Samba 3.0.20 Exploit" width="900" />
+
+    <img src="./Samba_Badlock_Screenshots/Usermap_Script_Command_Eexecution_Exploit.png" alt="Usermap Script Command Eexecution Exploit" width="900" />
+</p>
 </p>
 
 3. **Exploitation:** Use the available `vsftpd_234_backdoor` module, and set the necessary parameters for execution, execute the exploit.
