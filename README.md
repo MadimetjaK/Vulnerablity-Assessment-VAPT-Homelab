@@ -16,7 +16,7 @@ This repository documents a Vulnerability Assessment and Penetration Testing (VA
 <tr>
 <td width="100%" align="center">
 
-## Vulnerability Assessment & Penetration Testing Report
+## Click Link Below To View VAPT Report
 
 [**View VAPT Report**](https://github.com/MadimetjaK/Vulnerablity-Assessment-VAPT-Homelab/blob/main/VAPT_Report-Metasploitable_Homelab.md)
 ##
