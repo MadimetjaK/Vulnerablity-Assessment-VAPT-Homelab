@@ -142,13 +142,15 @@ An attacker could take complete control of the server, using only a publicly ava
 
 ---
 
-### Finding 2 (Nessus): `Samba Badlock`
+### Finding 2 (Nessus): `Samba`
 
 **Risk Rating:** ` High `
 
 **Description:** 
 
-The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remote host is affected by a flaw, known as Badlock, that exists in the Security Account Manager (SAM) and Local Security Authority (Domain Policy) (LSAD) protocols due to improper authentication level negotiation over Remote Procedure Call (RPC) channels.
+**Identified Nessus Vulnerability Description:** The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remote host is affected by a flaw, known as `Badlock`, that exists in the Security Account Manager (SAM) and Local Security Authority (Domain Policy) (LSAD) protocols due to improper authentication level negotiation over Remote Procedure Call (RPC) channels.
+
+**Exploited Vulnerability Description:** The remote host is running a version of Samba (3.0.0 through 3.0.25rc3) that is vulnerable to a command execution flaw in the "username map script" feature, tracked as CVE-2007-2447. When this option is enabled, Samba passes the username supplied during authentication to an external script without properly sanitizing it.
 
 ### `$ Reproduction Steps:`
 
@@ -254,15 +256,15 @@ The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remot
     
 ### `$ Business Impact:`
 
-An attacker could take complete control of the server, using only a publicly available exploit. Because vsftpd runs with root privileges, the attacker would gain unrestricted access to everything on the system, including customer data, credentials, configuration files, and private keys, and could modify or delete data, install persistent backdoors, or deploy ransomware that disrupts operations. A compromised host would also allow the attacker to establish a trusted foothold to move laterally and attack other systems on the internal network. A breach through this vector could trigger regulatory non-compliance, legal costs, and a loss of customer trust.
+In a real world scenario, an attacker with network access to the Samba service could execute arbitrary commands on the server by sending a specially crafted username during authentication. Because the Samba service typically runs with root privileges, the attacker would gain full control of the host through a publicly available exploit, with no valid credentials required. From there, the attacker could read, modify, or delete any file on the system, including shared business documents, user data, and stored credentials, and could install persistent backdoors or deploy ransomware that encrypts shared data and disrupts every user who depends on the file server. A compromised file server could also be used as a valuable foothold on the internal network, since it often holds credentials and sits close to many other systems, making lateral movement and wider compromise far easier. A breach of this kind would lead to the loss of confidential information, regulatory non-compliance, operational downtime, and reputational harm.
 
 ### `$ Remediation:`
 
-- **Upgrade** to a current, supported vsftpd release from a trusted source.
-- **Verify software integrity** before installing, using vendor-provided checksums or GPG signatures, and avoid downloading binaries or source from unofficial mirrors.
-- **Replace plain FTP** with an encrypted alternative such as SFTP or FTPS, since FTP sends credentials and data in cleartext.
-- **Apply least privilege:** run network services as unprivileged users and enable chroot or sandboxing options so a compromise does not automatically become root access.
-
+- **Upgrade Samba** to a current, supported release from your operating system's package repository. 
+-  **Disable Samba entirely** if the host does not need to share files.
+- **Apply least privilege.** Run network services with the minimum privileges required, and use the `guest` and `map to guest` settings carefully so unauthenticated access is not allowed unless there is a clear need.
+- **Avoid external scripts in authentication paths.** If a username map script is genuinely required, validate and sanitize all input passed to it, and keep it under change control.
+  
 ### `~ Recommended Frameworks`
 
 **NIST**
@@ -277,5 +279,5 @@ An attacker could take complete control of the server, using only a publicly ava
 
 ## Conclusion
 
-In this project I identified countless vulnerabilities across the application, spanning the entire risk rating scheme: High, Medium, and Low severities, however the report intentionally details only high, and critical severity vulnerabilites. Metasploitable is intentionally vulnerable, so these results are expected. They still reflect common real-world failures such as unpatched software, weak credentials, and unnecessary exposed services. Addressing the recommendations above would remove most of the identified risk, and combining automated scanning with manual validation provides the most complete picture of exposure.
+In this project I identified vulnerabilities on the machine, spanning the entire risk rating scheme: High, Medium, and Low severities, however the report intentionally details only selected vulnerabilites. Metasploitable is intentionally vulnerable, so these results are expected. They still reflect common real-world failures such as unpatched software, weak credentials, and unnecessary exposed services. Addressing the recommendations above would remove most of the identified risk, and combining automated scanning with manual validation provides the most complete picture of exposure.
 
