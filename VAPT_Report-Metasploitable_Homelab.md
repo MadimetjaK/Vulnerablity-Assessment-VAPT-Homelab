@@ -47,6 +47,8 @@ I choose vulnerabilities across all risk definitions to report on: some discover
 
 **Risk Rating:** ` Critical `
 
+**CVE:** [CVE-2011-2523](https://nvd.nist.gov/vuln/detail/cve-2011-2523)
+
 **Description:** 
 
 The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) service that has an intentionally injected a backdoor vulnerability in the source code packages. 
@@ -146,6 +148,8 @@ An attacker could take complete control of the server, using only a publicly ava
 
 **Risk Rating:** ` High `
 
+**CVE:** [CVE-2007-2447](https://nvd.nist.gov/vuln/detail/cve-2007-2447)
+
 **Description:** 
 
 **Identified Nessus Vulnerability Description:** The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remote host is affected by a flaw, known as `Badlock`, that exists in the Security Account Manager (SAM) and Local Security Authority (Domain Policy) (LSAD) protocols due to improper authentication level negotiation over Remote Procedure Call (RPC) channels.
@@ -213,6 +217,8 @@ An attacker could take complete control of the server, using only a publicly ava
    Notes:
    
    - Note the publicly available Username Map Script Command Execution Exploit for Samba 3.0.20-Debian
+
+   - Pivot Point: Recognizing that an exploit for the Samba Badlock vulnerability is not available in Metasploit, hence a pivot to Samba Username Map Script Vulnerability. 
    ```
    <p align="center">
     <img src="./Samba_Badlock_Screenshots/Samba_3.0.20_Exploit.png" alt="Samba 3.0.20 Exploit" width="900" />
