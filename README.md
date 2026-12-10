@@ -10,7 +10,9 @@
 
 ## `> About`
 
-This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and red teaming as part of my hands-on learning in cybersecurity. The goal was to plan and carry out a penetration test against an intentionally vulnerable target (Metasploitable) in an isolated homelab, and to document the results the way a professional assessment would be reported.
+This repository documents a Vulnerability Assessment and Penetration Testing (VAPT) homelab designed to build practical skills in vulnerability management and penetration testing as part of my hands-on learning in cybersecurity. 
+
+The goal was to plan and carry out a penetration test against an intentionally vulnerable target (Metasploitable) in an isolated homelab, and to document the results the way a professional assessment would be reported.
 
 <table align="center">
 <tr>
