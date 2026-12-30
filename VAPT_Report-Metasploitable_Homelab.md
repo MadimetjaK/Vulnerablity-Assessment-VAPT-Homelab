@@ -387,14 +387,14 @@ The machine uses an outdated version of the UnrealIRCd service that contains an 
     
 ### `$ Business Impact:`
 
-An attacker could take complete control of the server, using only a publicly available exploit. Because vsftpd runs with root privileges, the attacker would gain unrestricted access to everything on the system, including customer data, credentials, configuration files, and private keys, and could modify or delete data, install persistent backdoors, or deploy ransomware that disrupts operations. A compromised host would also allow the attacker to establish a trusted foothold to move laterally and attack other systems on the internal network. A breach through this vector could trigger regulatory non-compliance, legal costs, and a loss of customer trust.
+An attacker could run arbitrary commands on the server by sending a single crafted string, using a publicly available exploit. The attacker could use that access to create a persistent user account, which would give them a legitimate-looking way back into the system that survives service restarts, reboots, and even patching of the vulnerable software.the attacker could return at any time, read or alter sensitive data, install additional malware, and quietly use the host to move laterally across the network. Because the access appears as a normal account, it can go unnoticed for weeks or months without account auditing and monitoring, which increases the potential damage and the cost of investigation and recovery. A breach through this could lead to data loss, regulatory non-compliance, extended downtime during incident response, and reputational harm.
 
 ### `$ Remediation:`
 
-- **Upgrade** to a current, supported vsftpd release from a trusted source.
-- **Verify software integrity** before installing, using vendor-provided checksums or GPG signatures, and avoid downloading binaries or source from unofficial mirrors.
-- **Replace plain FTP** with an encrypted alternative such as SFTP or FTPS, since FTP sends credentials and data in cleartext.
-- **Apply least privilege:** run network services as unprivileged users and enable chroot or sandboxing options so a compromise does not automatically become root access.
+- **Remove or replace the compromised build** with a current, supported release obtained from the official site.
+- **Verify software integrity** before installing, using the vendor's published checksums or signatures, and avoid unofficial mirrors.
+- **Remove the service if it isn't needed**; an IRC server rarely has a business purpose on a production host.
+- **Run the service as an unprivileged, dedicated user** with no shell and no sudo rights, and use chroot or containerization so a compromise cannot become full system access.
 
 ### `~ Recommended Frameworks`
 
@@ -404,7 +404,6 @@ An attacker could take complete control of the server, using only a publicly ava
 
 **OWASP**
 - Top 10 2025, A03: Software Supply Chain Failures (https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/)
-- Top 10 2021, A06: Vulnerable and Outdated Components (https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/)
 
 ---
 
