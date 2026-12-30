@@ -284,11 +284,11 @@ In a real world scenario, an attacker with network access to the Samba service c
 
 **Risk Rating:** ` Critical `
 
-**CVE:** [CVE-2011-2523](https://nvd.nist.gov/vuln/detail/cve-2011-2523)
+**CVE:** [CVE-2010-2075](https://nvd.nist.gov/vuln/detail/cve-2010-2075)
 
 **Description:** 
 
-The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) service that has an intentionally injected a backdoor vulnerability in the source code packages. 
+The machine uses an outdated version of the UnrealIRCd service that contains an externally introduced modification (Trojan Horse) in the DEBUG3_DOLOG_SYSTEM macro, which allows remote attackers to execute arbitrary commands.
 
 
 ### `$ Reproduction Steps:`
@@ -302,10 +302,10 @@ The machine uses an outdated version of the vsftpd (Very Secure FTP Daemon) serv
    Notes:
    
    - Observe that the Nmap scan provides an array of open ports and running services, along with the service versions.
-   - Note that FTP (File Transfer Protocol) port 21 is open and running the outdated vsftpd-version 2.3.4
+   - Note that IRC (Internet Relay Chat) port 6667 is open and running the vulnerable UnrealIRCd 3.2.8.1
    ```
   <p align="center">
-  <img src="./vsftpd_Screenshots/Nmap_Port_Service_&_Version_Scan.png" alt="Nmap Scan Results" width="900" />
+  <img src="./UnrealIRCd/Nmap_Port_&_Sevice_Scan.png" alt="Nmap Scan Results" width="900" />
 </p>
    
 2. **Weaponisation:** Launch Metasploit Framework and find the `vsftpd_234_backdoor` exploit.
