@@ -475,24 +475,22 @@ The machine has a NFS shares misconfiguration where the entire root directory is
     
 ### `$ Business Impact:`
 
-An attacker could run arbitrary commands on the server by sending a single crafted string, using a publicly available exploit. The attacker could use that access to create a persistent user account, which would give them a legitimate-looking way back into the system that survives service restarts, reboots, and even patching of the vulnerable software. The attacker could return at any time, read or alter sensitive data, install additional malware, and quietly use the host to move laterally across the network. Because the access appears as a normal account, it can go unnoticed for weeks or months without account auditing and monitoring, which increases the potential damage and the cost of investigation and recovery. A breach through this could lead to data loss, regulatory non-compliance, extended downtime during incident response, and reputational harm.
+An attacker with network access to the NFS service could mount the exported share without authentication and read every file stored on it, which would expose confidential documents, configuration files, backups, and credentials such as SSH keys or password files, depending on what the share contains. Because the share was also writable, an attacker could go beyond stealing data and plant malicious files, such as malware, scripts, or tampered documents, in a location that staff and automated processes already trust. Users or systems that open or run those files could be compromised in turn, turning one misconfigured share into a way to spread across the network. Because NFS traffic is unencrypted and unauthenticated by default, this activity can be hard to distinguish from normal file access without monitoring. In a real world environment breach of this kind could lead to loss of confidential data, corruption of business records, regulatory non compliance, operational disruption, and reputational harm. 
 
 ### `$ Remediation:`
 
-- **Remove or replace the compromised build** with a current, supported release obtained from the official site.
-- **Verify software integrity** before installing, using the vendor's published checksums or signatures, and avoid unofficial mirrors.
-- **Remove the service if it isn't needed**; an IRC server rarely has a business purpose on a production host.
-- **Run the service as an unprivileged, dedicated user** with no shell and no sudo rights, and use chroot or containerization so a compromise cannot become full system access.
+- **Apply least privilege to exports,** Use read-only wherever write access isn't needed, and never export the root filesystem (`/`).
+- **Enable root squashing.** Use `root_squash` (or `all_squash`) and remove `no_root_squash` so a remote root user is mapped to an unprivileged account.
+- **Require authentication and encryption.** Use NFSv4 with Kerberos (`sec=krb5p`) so clients are authenticated and traffic is protected, rather than host-based trust over cleartext NFSv3.
+- **Harden the clients' mounts** with `nosuid`, `nodev`, and `noexec` options so files placed on a share cannot be run as privileged programs.
+- **Disable NFS entirely** if the host doesn't need to share files.
 
 ### `~ Recommended Frameworks`
 
 **NIST**
 - SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning (https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final)
 - SP 800-53 Rev. 5: Security and Privacy Controls (https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
-
-**OWASP**
-- Top 10 2025, A03: Software Supply Chain Failures (https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/)
-
+  
 ---
 
 ## Conclusion
