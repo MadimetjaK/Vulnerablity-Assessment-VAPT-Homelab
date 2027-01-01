@@ -142,7 +142,7 @@ An attacker could take complete control of the server, using only a publicly ava
 
 ---
 
-### Finding 2 (Nessus): `Samba`
+### Finding 2 (NESSUS): `Samba`
 
 **Risk Rating:** ` High `
 
@@ -407,7 +407,7 @@ An attacker could run arbitrary commands on the server by sending a single craft
 
 ---
 
-### Finding 4: `NFS Shares Vulnerability`
+### Finding 4 (NESSUS): `NFS Shares Vulnerability`
 
 **Risk Rating:** ` High `
 
