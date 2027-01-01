@@ -407,6 +407,94 @@ An attacker could run arbitrary commands on the server by sending a single craft
 
 ---
 
+### Finding 4: `NFS Shares Vulnerability`
+
+**Risk Rating:** ` High `
+
+**CVE:** [CVE-1999-1546](https://nvd.nist.gov/vuln/detail/cve-1999-1546)
+
+**Description:** 
+
+The machine has a NFS shares misconfiguration where the entire root directory is exported without restricting access by hostname, IP address, or IP range.
+
+
+### `$ Reproduction Steps:`
+
+1. **Reconnaissance:** Perform a **Basic Host** scan using Tenable Nessus to identify all available vulnerabilites on the target machine, and observe all the returned vulnerabilities from informational to critical.
+  
+  <p align="center">
+  <img src="./NFS_Shares_Screenshots/Nessus_Scan_Results.png" alt="Nessus Scan Results" width="900" />
+</p>
+
+- Select the ` NFS Shares Word Readable ` in the scan results and observe all key details including the Description, Risk Information, and Vulnerability Information.
+  
+  <p align="center">
+  <img src="./NFS_Shares_Screenshots/NFS_Vulnerability_Details.png" alt="NFS Vulnerability Details" width="900" />
+</p>
+   
+2. **Weaponisation:** Install ` nfs-common ` packages and create a directory for the mount point.
+   ```bash
+   Terminal Commands:
+   
+   i.   sudo apt update
+   ii.  sudo apt install nfs-common
+   iii. mkdir <Directory Name>
+
+   ```
+   <p align="center">
+    <img src="./NFS_Shares_Screenshots/NFS_Package_Install.png" alt="NFS Package Install" width="900" />
+</p>
+
+3. **Exploitation:** Exploit the NFS shares vulnerability by attaching the shared network folder from machine onto your local machine so you can interact with those files as if they were stored locally on your own hard drive.
+
+  ```bash
+   Terminal Commands:
+   
+   i. sudo mount -t nfs <Target IP>:/target_folder /chosen_local_path_for_mount
+
+  ``` 
+   <p align="center">
+    <img src="./NFS_Shares_Screenshots/NFS_Shares_Exploit_Execution.png" alt="NFS_Shares_Exploit" width="900" />
+</p>
+    
+4. **Post Exploitation:** Create a malicious file in the shared network folder, and verify file creation in the target folder of the machine.
+    ```bash
+   Terminal Commands:
+   
+   i.   cd /chosen_local_path_for_mount
+   ii.  ls                                  (enumerate the directory to prove access)
+   iii. sudo touch youhavebeenhacked
+   ```
+   
+   <p align="center">
+    <img src="./NFS_Shares_Screenshots/Post_Exploitation_File_Upload.png" alt="Post Exploitation File Upload" width="900" />
+</p>
+   <p align="center">
+    <img src="./NFS_Shares_Screenshots/File_Upload_Validation.png" alt="File Upload Validation" width="900" />
+</p>
+    
+### `$ Business Impact:`
+
+An attacker could run arbitrary commands on the server by sending a single crafted string, using a publicly available exploit. The attacker could use that access to create a persistent user account, which would give them a legitimate-looking way back into the system that survives service restarts, reboots, and even patching of the vulnerable software. The attacker could return at any time, read or alter sensitive data, install additional malware, and quietly use the host to move laterally across the network. Because the access appears as a normal account, it can go unnoticed for weeks or months without account auditing and monitoring, which increases the potential damage and the cost of investigation and recovery. A breach through this could lead to data loss, regulatory non-compliance, extended downtime during incident response, and reputational harm.
+
+### `$ Remediation:`
+
+- **Remove or replace the compromised build** with a current, supported release obtained from the official site.
+- **Verify software integrity** before installing, using the vendor's published checksums or signatures, and avoid unofficial mirrors.
+- **Remove the service if it isn't needed**; an IRC server rarely has a business purpose on a production host.
+- **Run the service as an unprivileged, dedicated user** with no shell and no sudo rights, and use chroot or containerization so a compromise cannot become full system access.
+
+### `~ Recommended Frameworks`
+
+**NIST**
+- SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning (https://csrc.nist.gov/publications/detail/sp/800-40/rev-4/final)
+- SP 800-53 Rev. 5: Security and Privacy Controls (https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
+
+**OWASP**
+- Top 10 2025, A03: Software Supply Chain Failures (https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/)
+
+---
+
 ## Conclusion
 
 In this project I identified vulnerabilities on the machine, spanning the entire risk rating scheme: High, Medium, and Low severities, however the report intentionally details only selected vulnerabilites. Metasploitable is intentionally vulnerable, so these results are expected. They still reflect common real-world failures such as unpatched software, weak credentials, and unnecessary exposed services. Addressing the recommendations above would remove most of the identified risk, and combining automated scanning with manual validation provides the most complete picture of exposure.
